@@ -124,7 +124,7 @@ window.PORTFOLIO_PROJECTS = [
     desc: "Ruang informasi dan instrumen tata kelola Manajemen Berbasis Sekolah, perencanaan berbasis data, serta pemantauan program sekolah.",
     tags: ["MBS", "Tata Kelola", "Sekolah"],
     featured: false,
-    visible: true
+    visible: false
   },
   {
     id: "bahan-ajar-informatika-pjbl-kelas9",
