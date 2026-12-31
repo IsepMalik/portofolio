@@ -475,5 +475,56 @@
       renderGrid();
     })();
   </script>
+  <!-- Audio Backsound -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="assets/backsound.mp3" type="audio/mpeg" />
+</audio>
+
+<!-- Tombol Floating -->
+<button id="musicBtn" type="button" aria-label="Putar atau jeda musik" style="
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.28);
+  background: #0f172a;
+  color: #ffffff;
+  font: 700 13px system-ui, sans-serif;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.22);
+  cursor: pointer;
+">🔇 Putar Musik</button>
+
+<script>
+  (function () {
+    const audio = document.getElementById("bgMusic");
+    const btn = document.getElementById("musicBtn");
+    audio.volume = 0.25; // pelan biar nyaman
+
+    function updateBtn() {
+      btn.textContent = audio.paused ? "🔇 Putar Musik" : "🔊 Musik Aktif";
+    }
+
+    btn.addEventListener("click", () => {
+      if (audio.paused) {
+        audio.play().then(updateBtn).catch(() => {});
+      } else {
+        audio.pause();
+        updateBtn();
+      }
+    });
+
+    // Opsional: otomatis nyala saat klik pertama di halaman
+    const startOnce = () => {
+      if (audio.paused) audio.play().then(updateBtn).catch(() => {});
+      window.removeEventListener("click", startOnce);
+    };
+    window.addEventListener("click", startOnce);
+
+    updateBtn();
+  })();
+</script>
 </body>
 </html>
