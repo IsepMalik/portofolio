@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Karya Digital — Isep A. Malik</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #0f766e;
+      --primary-hover: #0d9488;
+      --primary-soft: #ccfbf1;
+      --accent: #4f46e5;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #0d9488 100%);
+      color: #ffffff;
+      padding: 40px 20px 44px;
+    }
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      margin: 0 0 6px;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+    .hero-role {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #ccfbf1;
+    }
+    .hero-motto {
+      margin: 0;
+      font-size: 0.94rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.88);
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .btn-hero {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 44px;
+      padding: 0 16px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      transition: background 0.18s;
+    }
+    .btn-hero:hover { background: rgba(255, 255, 255, 0.26); }
+    .btn-hero.solid {
+      background: #ffffff;
+      color: #0f766e;
+      border-color: #ffffff;
+    }
+    .btn-hero.solid:hover { background: #f0fdfa; }
+
+    .container {
+      max-width: 1120px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+      flex: 1;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+    .search-input {
+      flex: 1 1 260px;
+      max-width: 380px;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font: inherit;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    .search-input:focus {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+      border-color: var(--primary);
+    }
+    .count-pill {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.16s, border-color 0.16s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #99f6e4;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+    .badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .badge-cat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: #334155;
+    }
+    .badge-feat {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #fef3c7;
+      color: #92400e;
+    }
+    .card h2 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+      flex: 1;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #eef2ff;
+      color: #3730a3;
+    }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-card {
+      flex: 1;
+      min-height: 40px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: background 0.16s;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline {
+      border: 1px solid #cbd5e1;
+      color: #334155;
+      background: #ffffff;
+      flex: 0 0 auto;
+      padding: 0 12px;
+    }
+    .btn-outline:hover { background: #f1f5f9; }
+
+    .empty {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed #cbd5e1;
+      border-radius: var(--radius);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 18px 20px;
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    footer code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-badge">Portofolio Portal GitHub Pages</span>
+        <h1 id="profileName">Isep A. Malik</h1>
+        <p class="hero-role" id="profileRole">Guru IPA &amp; Informatika</p>
+        <p class="hero-motto" id="profileMotto">"Hidup untuk Belajar &amp; Belajar untuk Hidup"</p>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-hero solid" id="profileGithub" href="https://github.com/IsepMalik" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn-hero" id="profileEmail" href="mailto:isepmalik@gmail.com">Email</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="toolbar">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari portal, mata pelajaran, atau kata kunci..."
+        aria-label="Cari portal"
+      />
+      <span class="count-pill" id="countPill">0 Portal Aktif</span>
+    </div>
+
+    <div class="filters" id="filterBar" role="tablist" aria-label="Filter kategori"></div>
+    <section class="grid" id="projectGrid" aria-live="polite"></section>
+  </main>
+
+  <footer>
+    Dikelola melalui file <code>projects.js</code> — cukup edit <code>visible: false</code> untuk menyembunyikan atau tambahkan objek baru untuk menampilkan karya.
+  </footer>
+
+  <!-- Data portofolio terpisah: ubah karya cukup di projects.js -->
+  <script src="projects.js"></script>
+  <script>
+    (function () {
+      var profile = window.PORTFOLIO_PROFILE || {};
+      var allProjects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
+
+      if (profile.nama) {
+        document.getElementById("profileName").textContent = profile.nama;
+        document.title = "Portofolio Karya Digital — " + profile.nama;
+      }
+      if (profile.peran) document.getElementById("profileRole").textContent = profile.peran;
+      if (profile.motto) document.getElementById("profileMotto").textContent = '"' + profile.motto + '"';
+      if (profile.github) document.getElementById("profileGithub").href = profile.github;
+      if (profile.email) document.getElementById("profileEmail").href = "mailto:" + profile.email;
+
+      // Hanya ambil karya dengan visible !== false
+      var visibleProjects = allProjects.filter(function (p) {
+        return p && p.visible !== false;
+      });
+
+      var categories = ["Semua"];
+      visibleProjects.forEach(function (p) {
+        if (p.category && categories.indexOf(p.category) === -1) {
+          categories.push(p.category);
+        }
+      });
+
+      var activeCat = "Semua";
+      var query = "";
+
+      var filterBar = document.getElementById("filterBar");
+      var grid = document.getElementById("projectGrid");
+      var countPill = document.getElementById("countPill");
+      var searchInput = document.getElementById("searchInput");
+
+      function esc(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function renderFilters() {
+        filterBar.innerHTML = categories.map(function (cat) {
+          var cls = cat === activeCat ? "chip active" : "chip";
+          return '<button type="button" class="' + cls + '" data-cat="' + esc(cat) + '">' + esc(cat) + '</button>';
+        }).join("");
+
+        filterBar.querySelectorAll(".chip").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeCat = btn.getAttribute("data-cat");
+            renderFilters();
+            renderGrid();
+          });
+        });
+      }
+
+      function renderGrid() {
+        var q = query.trim().toLowerCase();
+        var filtered = visibleProjects.filter(function (p) {
+          var matchCat = activeCat === "Semua" || p.category === activeCat;
+          if (!matchCat) return false;
+          if (!q) return true;
+          var hay = [
+            p.title,
+            p.desc,
+            p.category,
+            (p.tags || []).join(" ")
+          ].join(" ").toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        countPill.textContent = filtered.length + " dari " + visibleProjects.length + " Portal";
+
+        if (!allProjects.length) {
+          grid.innerHTML = '<div class="empty">File <code>projects.js</code> belum ditemukan atau kosong. Pastikan <code>projects.js</code> berada di folder yang sama dengan <code>index.html</code>.</div>';
+          return;
+        }
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="empty">Tidak ada portal yang cocok dengan pencarian/filter saat ini.</div>';
+          return;
+        }
+
+        grid.innerHTML = filtered.map(function (p) {
+          var tagsHtml = (p.tags || []).map(function (t) {
+            return '<span class="tag">' + esc(t) + '</span>';
+          }).join("");
+          var featBadge = p.featured ? '<span class="badge-feat">★ Unggulan</span>' : "";
+          var repoBtn = p.repo
+            ? '<a class="btn-card btn-outline" href="' + esc(p.repo) + '" target="_blank" rel="noopener" title="Lihat Repositori GitHub">Repo</a>'
+            : "";
+
+          return (
+            '<article class="card">' +
+              '<div class="card-top">' +
+                '<div class="card-icon" aria-hidden="true">' + esc(p.icon || "🌐") + '</div>' +
+                '<div class="badges">' +
+                  featBadge +
+                  '<span class="badge-cat">' + esc(p.category || "Portal") + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<h2>' + esc(p.title) + '</h2>' +
+              '<p>' + esc(p.desc) + '</p>' +
+              (tagsHtml ? '<div class="tags">' + tagsHtml + '</div>' : '') +
+              '<div class="card-actions">' +
+                '<a class="btn-card btn-primary" href="' + esc(p.url) + '" target="_blank" rel="noopener">Buka Portal ↗</a>' +
+                repoBtn +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      searchInput.addEventListener("input", function () {
+        query = searchInput.value;
+        renderGrid();
+      });
+
+      renderFilters();
+      renderGrid();
+    })();
+  </script>
+</body>
+</html>
