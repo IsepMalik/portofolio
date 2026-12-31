@@ -22,7 +22,6 @@ window.PORTFOLIO_PROJECTS = [
     id: "lab-vir-smp",
     title: "Lab Virtual IPA & Informatika SMP",
     url: "https://isepmalik.github.io/lab-vir-smp/",
-    repo: "https://github.com/IsepMalik/lab-vir-smp",
     category: "Simulasi & Lab",
     icon: "🧪",
     desc: "Portal simulasi interaktif offline-first bergaya PhET untuk 33 bab IPA & Informatika Fase D, Lab Bonus, modul SDGs + STEAM, serta LKPD interaktif.",
